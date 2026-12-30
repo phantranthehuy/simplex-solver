@@ -44,7 +44,7 @@ h1 {
         padding-bottom: 1rem;
         border-bottom: 1px solid #dee2e6 !important;
     }
-    /* Bảng tableau cuộn ngang tự do trên màn hình nhỏ */
+    /* Allow horizontal tableau scrolling on small screens. */
     .simplex-tableau {
         font-size: 0.78rem;
     }

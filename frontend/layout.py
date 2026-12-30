@@ -78,7 +78,7 @@ def create_layout(app):
             "color": "#303030",  # Primary blue
             "zIndex": 1030,
             "minHeight": "56px",
-            # Đã giảm độ opacity từ 0.86 xuống 0.5 để lớp kính trong suốt hơn
+            # Use 50% opacity for the translucent panel.
             "backgroundColor": "rgba(255, 255, 255, 0.5)", 
             "backdropFilter": "blur(8px) saturate(125%)",
             "WebkitBackdropFilter": "blur(8px) saturate(125%)",

@@ -15,7 +15,7 @@ except ImportError:
     from algorithms.stage3_full_tableau import run_full_tableau_with_snapshots
     from algorithms.stage5_revised_simplex import run_revised_simplex
 
-# Cấu trúc Pydantic Schema kế thừa quy tắc Validation cốt lõi
+# The Pydantic schema inherits core validation rules.
 class SimplexRequest(BaseModel):
     mode: str  # "learning" hoặc "production"
     goal: str  # "max" hoặc "min"

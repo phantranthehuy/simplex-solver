@@ -656,7 +656,7 @@ def render_tableau_static(step, var_names, z_offset=0.0, obj_label="Z", goal="ma
         else:
             ratio_text  = "\u2014"
             ratio_title = ""
-        # Ratio cell: số hoặc dấu gạch ngang, hiển thị bằng KaTeX nếu là số
+        # Ratio cell: a number rendered with KaTeX or a dash
         ratio_child = (
             dk.DashKatex(expression=ratio_text)
             if ratio_text != "\u2014"
@@ -836,7 +836,7 @@ def render_table_mode(steps, var_names, obj_constant=0.0, goal="max"):
             if goal == "min":
                 z_raw = -z_raw
             z_val   = z_raw + obj_constant
-            # Collect decision-variable values từ các biến quyết định
+            # Collect decision-variable values.
             expr_parts = [rf"Z^{{*}} = {_fmt(z_val)}"]
             basis_set = set(basis)
             for ri, v in enumerate(basis, start=1):
@@ -1023,7 +1023,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
         ]
         iter_block = [x for x in iter_block if x is not None]
 
-        # Bước 1: Dạng chính tắc
+        # Step 1: Canonical form
         iter_block.append(_step_header(
             1, "Dạng chính tắc (Standard Form)",
             tooltip_text=(
@@ -1034,7 +1034,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
         ))
         iter_block.append(_math_list(format_standard_form(t_before, var_names, basis)))
 
-        # Bước 2: Biến cơ sở / phi cơ sở
+        # Step 2: Basic and nonbasic variables
         b_labels  = ", ".join(_var_label(v) for v in basis)
         nb_labels = ", ".join(_var_label(v) for v in non_basis)
         iter_block.append(_step_header(
@@ -1053,7 +1053,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
             html.Span(" }"),
         ], className="d-flex align-items-center flex-wrap gap-1 ms-2 mb-2"))
 
-        # Bước 3: BFS hiện tại
+        # Step 3: Current basic feasible solution
         iter_block.append(_step_header(
             3, "Lời giải cơ sở khả thi (BFS) hiện tại",
             tooltip_text=(
@@ -1097,7 +1097,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
             ),
         ]))
 
-        # Bước 5: Chọn biến vào / biến ra
+        # Step 5: Select entering and leaving variables
         iter_block.append(_step_header(
             5, "Chọn biến vào & biến ra (kiểm tra tỉ số nhỏ nhất)",
             tooltip_text=(
@@ -1124,7 +1124,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
         for line in pivot_lines:
             iter_block.append(_math(line))
 
-        # Bước 6: Cập nhật hệ phương trình
+        # Step 6: Update the equation system
         iter_block.append(_step_header(
             6, "Cập nhật hệ phương trình (sau phép xoay)",
             tooltip_text=(
@@ -1141,7 +1141,7 @@ def render_algebra_mode_classic(steps, var_names, goal, objective, obj_constant=
         )
         iter_block.append(_math_list(updated_eqs))
 
-        # Bước 7: Kết luận
+        # Step 7: Conclusion
         if after["step_name"] == "Nghiệm tối ưu":
             t_opt = after["tableau"]
             sol_parts = [
@@ -1369,7 +1369,7 @@ def render_algebra_mode(steps, var_names, goal, objective, obj_constant=0.0):
                 dk.DashKatex(expression=eq),
             ], className="d-flex align-items-center flex-wrap mb-1 ms-4 gap-2"))
 
-        # Thế vào Z
+        # Substitute into the objective
         items.append(html.Div("Thế vào Z:", className="fw-semibold ms-2 mt-2 mb-1"))
         items.append(_math(_z_from_tableau(tableau, basis, goal)))
 
@@ -1890,7 +1890,7 @@ def render_algebra_mode(steps, var_names, goal, objective, obj_constant=0.0):
                           className="ms-2"),
             ], className="ms-4 mb-1 d-flex align-items-center flex-wrap"))
 
-        # ── Chọn biến vào / biến ra ───────────────────────────────────────
+        # ── Select entering and leaving variables ───────────────────────────────────────
         blocks.append(html.Hr(className="my-3"))
         blocks.append(html.Div(
             f"{sec}) Chọn biến cơ sở mới:",
@@ -1968,7 +1968,7 @@ def render_algebra_mode(steps, var_names, goal, objective, obj_constant=0.0):
             html.Span(" là biến không cơ sở mới. Viết lại hệ phương trình chính tắc.", className="ms-1"),
         ], className="fw-semibold text-primary d-flex align-items-center flex-wrap gap-2 mb-1"))
 
-        # ── Hệ phương trình mới sau phép xoay ────────────────────────────
+        # ── Equation system after the pivot ────────────────────────────
         primes += 1
         z_after_raw = t_after[0, -1]
         z_after     = (-z_after_raw + obj_constant) if goal == "min" else (z_after_raw + obj_constant)
@@ -2477,7 +2477,7 @@ def run_solver(n_clicks, solve_mode, goal, n_vars, n_constraints,
     return serialized, no_inv_obj, no_inv_coeff, no_inv_rhs
 
 
-# ── Callback 3: Khi steps hoặc mode thay đổi → render result-area ─────────
+# ── Callback 3: Render the result area when steps or mode change ─────────
 
 @callback(
     Output("result-area", "children"),
